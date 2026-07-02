@@ -6,12 +6,12 @@
 
 Check AI workflow configs for human review thresholds and escalation logic. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 22
+## Input Contract
 
 Accepts human review gate config. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 22
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ human-review-gate examples/sample.txt --json --fail-on medium
 python -m human_review_gate --help
 ```
 
-## Rule Surface 22
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m human_review_gate --help
 | `missing-escalation` | medium | escalation missing |
 | `unknown-reviewer` | low | reviewer unclear |
 
-## Validation Notes 22
+## Validation Notes
 
 ```bash
 ruff check .
