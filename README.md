@@ -2,35 +2,32 @@
 
 ![Human Review Gate cover](assets/readme-cover.svg)
 
-Check AI workflow configs for human review thresholds and escalation logic. I keep it small because this kind of check is most useful when it can run beside the work, not after the work has already shipped.
+## Where it helps
 
-## Human Review Gate catches
+Check AI workflow configs for human review thresholds and escalation logic. The command is intentionally direct so it can sit in a local review, a CI step, or a one-off audit.
 
-- `missing-threshold` (high): review threshold missing. Fix: set confidence threshold.
-- `missing-escalation` (medium): escalation missing. Fix: define escalation target.
-- `unknown-reviewer` (low): reviewer unclear. Fix: assign review queue.
-
-## A normal pass
+## Run the sample
 
 ```bash
 git clone https://github.com/mertefekurt/human-review-gate.git
 cd human-review-gate
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 human-review-gate examples/sample.txt
-human-review-gate examples/sample.txt --json
 ```
 
-The input can be text, JSON, JSONL, or CSV. Use `--json` when another script needs the result instead of a Markdown report.
+## Inspection line
 
-## A deliberately bad line
+![Workflow diagram](assets/readme-diagram.svg)
 
-```text
-confidence_threshold none escalation missing reviewer unknown
-```
+## Signals
 
-## Maintainer loop
+| Signal | Level | What it flags | Fix direction |
+| --- | --- | --- | --- |
+| `missing-threshold` | high | review threshold missing | set confidence threshold |
+| `missing-escalation` | medium | escalation missing | define escalation target |
+| `unknown-reviewer` | low | reviewer unclear | assign review queue |
+
+## Small safety pass
 
 ```bash
 ruff check .
